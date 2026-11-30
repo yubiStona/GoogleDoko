@@ -1306,9 +1306,15 @@
 
 /* Final explore-view overrides: match the clean storefront reference. */
 .landing-page {
-  background: radial-gradient(ellipse at 4% 8%, rgba(232, 243, 229, .62), transparent 30%),
-    radial-gradient(ellipse at 96% 44%, rgba(250, 231, 213, .38), transparent 32%),
-    linear-gradient(180deg, #fffdf9 0%, #fbfaf5 68%, #f3f6ee 100%);
+  background-color: #fcfbfa;
+  background-image:
+    radial-gradient(ellipse at 5% 10%, rgba(225, 242, 227, 0.45), transparent 36%),
+    radial-gradient(ellipse at 95% 42%, rgba(253, 232, 215, 0.40), transparent 36%),
+    linear-gradient(180deg, rgba(255, 253, 248, 0.70) 0%, rgba(253, 251, 246, 0.84) 52%, rgba(247, 249, 244, 0.95) 100%),
+    var(--landing-backdrop);
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-size: cover;
   background-attachment: scroll;
 }
 .landing-header { background: transparent; border-radius: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }

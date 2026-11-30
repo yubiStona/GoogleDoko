@@ -196,7 +196,7 @@ export default function LandingPage({ initialTab }: LandingPageProps) {
     eyebrow: "Good things, from close to home",
     title: "Welcome to GoogleDoko",
     description: "Discover local food and lifestyle products, all in one place.",
-    backgroundImage: "/landing-assets/landing-background.jpg",
+    backgroundImage: "/landing-assets/landing-background-v2.jpg?v=2",
     visibility: { hero: 1, food: 1, lifestyle: 1 },
     displayOrder: { food: 0, lifestyle: 1 },
     food: {
