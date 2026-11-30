@@ -227,9 +227,11 @@ export default function LandingPage({ initialTab }: LandingPageProps) {
     if (!img) return fallback;
     if (
       img.includes("food-card-scene.jpg") ||
+      img.includes("food-card-v3.jpg") ||
       img.includes("food-photo.jpg") ||
       img.includes("food.png") ||
       img.includes("lifestyle-card-scene.jpg") ||
+      img.includes("lifestyle-card-v3.jpg") ||
       img.includes("lifestyle-photo.jpg") ||
       img.includes("lifestyle.jpg")
     ) {
