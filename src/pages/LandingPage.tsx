@@ -25,6 +25,8 @@ import { useGetLandingPageContentQuery } from "../store/api/hero";
 import heroStoryImage from "../assets/images/about/our-story-hero.jpg";
 import foodCardScene from "../assets/images/landing/landing-card-food.jpg";
 import lifestyleCardScene from "../assets/images/landing/landing-card-lifestyle.jpg";
+import landingFoodFeature from "../assets/images/landing/landing-food-momo.jpg";
+import landingLifestyleFeature from "../assets/images/landing/landing-lifestyle-crafts.jpg";
 
 import "../styles/landing.css";
 
@@ -193,7 +195,7 @@ export default function LandingPage({ initialTab }: LandingPageProps) {
   };
 
   const defaultLandingContent = {
-    eyebrow: "Good food. Better choices. Local love.",
+    eyebrow: "Good things, from close to home",
     title: "Welcome to GoogleDoko",
     description: "Discover local food and lifestyle products, all in one place.",
     backgroundImage: "/landing-assets/landing-background.jpg",
@@ -204,8 +206,8 @@ export default function LandingPage({ initialTab }: LandingPageProps) {
       title: "Food with a place of origin.",
       description: "Shop farm fresh produce and traditional favourites from local growers.",
       button: "Explore food",
-      image: "/landing-assets/food-card-scene.jpg",
-      imageAlt: "Traditional Nepali food with a Himalayan hillside and temple",
+      image: landingFoodFeature,
+      imageAlt: "Nepali momos and tomato chutney on a dark green backdrop",
       href: "/food",
     },
     lifestyle: {
@@ -213,8 +215,8 @@ export default function LandingPage({ initialTab }: LandingPageProps) {
       title: "Bring local craft into your home.",
       description: "Find thoughtful home, fashion, and handmade goods from Nepalese makers.",
       button: "Explore lifestyle",
-      image: "/landing-assets/lifestyle-card-scene.jpg",
-      imageAlt: "Nepali handcrafted bag and home goods beside a mountain view",
+      image: landingLifestyleFeature,
+      imageAlt: "Support Local tote bag with colorful Nepali textiles and handmade home goods",
       href: "/lifestyle-coming-soon",
     },
   };
@@ -287,7 +289,7 @@ export default function LandingPage({ initialTab }: LandingPageProps) {
           {page.visibility?.hero !== 0 && (
             <section className="landing-intro" aria-labelledby="landing-title">
               <div className="landing-intro-copy">
-                <p className="landing-script-tagline"><span />{page.eyebrow}<span /></p>
+                <p className="landing-script-tagline"><Leaf size={16} aria-hidden="true" />{page.eyebrow}</p>
                 <h1 id="landing-title">
                   {page.title.split("GoogleDoko").map((part, index, pieces) => (
                     <span key={`${part}-${index}`}>
