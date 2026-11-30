@@ -223,14 +223,37 @@ export default function LandingPage({ initialTab }: LandingPageProps) {
     (apiData && !Array.isArray(apiData) && typeof apiData === "object" && "title" in apiData && apiData.title ? apiData : null) ||
     (rtkData && !Array.isArray(rtkData) && typeof rtkData === "object" && "title" in rtkData && rtkData.title ? rtkData : null);
 
+  const resolveCardImage = (img: string | undefined, fallback: string) => {
+    if (!img) return fallback;
+    if (
+      img.includes("food-card-scene.jpg") ||
+      img.includes("food-photo.jpg") ||
+      img.includes("food.png") ||
+      img.includes("lifestyle-card-scene.jpg") ||
+      img.includes("lifestyle-photo.jpg") ||
+      img.includes("lifestyle.jpg")
+    ) {
+      return fallback;
+    }
+    return img;
+  };
+
   const page = rawData
     ? {
         ...defaultLandingContent,
         ...rawData,
         visibility: { ...defaultLandingContent.visibility, ...(rawData.visibility || {}) },
         displayOrder: { ...defaultLandingContent.displayOrder, ...(rawData.displayOrder || {}) },
-        food: { ...defaultLandingContent.food, ...(rawData.food || {}) },
-        lifestyle: { ...defaultLandingContent.lifestyle, ...(rawData.lifestyle || {}) },
+        food: {
+          ...defaultLandingContent.food,
+          ...(rawData.food || {}),
+          image: resolveCardImage(rawData.food?.image, foodCardScene),
+        },
+        lifestyle: {
+          ...defaultLandingContent.lifestyle,
+          ...(rawData.lifestyle || {}),
+          image: resolveCardImage(rawData.lifestyle?.image, lifestyleCardScene),
+        },
       }
     : defaultLandingContent;
 
