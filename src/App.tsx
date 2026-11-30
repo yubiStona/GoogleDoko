@@ -223,7 +223,6 @@ function App() {
             }
           />
           <Route path="/search" element={<Search />} />
-          <Route path="*" element={<NotFound />} />
         <Route path="/login" element={<CustomerLoginEntry />} />
         <Route path="/signup" element={<SignUp />} />
         <Route path="/signup/customer" element={<SignUpCustomer />} />
@@ -232,6 +231,9 @@ function App() {
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/login/vendor" element={<AdminVendorPortalRedirect />} />
         <Route path="/vendor/*" element={<AdminVendorPortalRedirect />} />
+        <Route path="/admin" element={<NotFound />} />
+        <Route path="/admin/*" element={<NotFound />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
       </AuthFlowProvider>
     </BrowserRouter>
