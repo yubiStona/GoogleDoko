@@ -25,8 +25,6 @@ import { useGetLandingPageContentQuery } from "../store/api/hero";
 import heroStoryImage from "../assets/images/about/our-story-hero.jpg";
 import foodCardScene from "../assets/images/landing/landing-card-food.jpg";
 import lifestyleCardScene from "../assets/images/landing/landing-card-lifestyle.jpg";
-import landingFoodFeature from "../assets/images/landing/landing-food-momo.jpg";
-import landingLifestyleFeature from "../assets/images/landing/landing-lifestyle-crafts.jpg";
 
 import "../styles/landing.css";
 
@@ -206,8 +204,8 @@ export default function LandingPage({ initialTab }: LandingPageProps) {
       title: "Food with a place of origin.",
       description: "Shop farm fresh produce and traditional favourites from local growers.",
       button: "Explore food",
-      image: landingFoodFeature,
-      imageAlt: "Nepali momos and tomato chutney on a dark green backdrop",
+      image: foodCardScene,
+      imageAlt: "Fresh organic produce and heritage farming from Nepal",
       href: "/food",
     },
     lifestyle: {
@@ -215,8 +213,8 @@ export default function LandingPage({ initialTab }: LandingPageProps) {
       title: "Bring local craft into your home.",
       description: "Find thoughtful home, fashion, and handmade goods from Nepalese makers.",
       button: "Explore lifestyle",
-      image: landingLifestyleFeature,
-      imageAlt: "Support Local tote bag with colorful Nepali textiles and handmade home goods",
+      image: lifestyleCardScene,
+      imageAlt: "Authentic Nepali crafts, textiles, and home living goods",
       href: "/lifestyle-coming-soon",
     },
   };

@@ -1257,10 +1257,10 @@
 .landing-scroll-cue { display: inline-flex; margin-top: 14px; font-size: 11px; }
 .landing-choice { min-height: clamp(330px, 27vw, 405px); border-radius: 42px; background: linear-gradient(120deg, #123d2b 0%, #1d563a 75%); box-shadow: 0 18px 40px rgba(24, 61, 43, .13); }
 .landing-choice-lifestyle { background: linear-gradient(120deg, #9b5c3d 0%, #bc7852 78%); }
-.landing-choice-image { inset: 0 0 0 auto; width: 59%; height: 100%; border-radius: 0; clip-path: ellipse(100% 80% at 100% 50%); object-fit: cover; }
-.landing-choice-food .landing-choice-image, .landing-choice-food:hover .landing-choice-image { transform: none; }
-.landing-choice-lifestyle .landing-choice-image { clip-path: ellipse(100% 80% at 100% 50%); }
-.landing-choice-lifestyle:hover .landing-choice-image { transform: scale(1.045); }
+.landing-choice-image { inset: 0; width: 100%; height: 100%; border-radius: inherit; clip-path: none; object-fit: cover; object-position: right center; }
+.landing-choice-food .landing-choice-image, .landing-choice-food:hover .landing-choice-image { transform: none; clip-path: none; }
+.landing-choice-lifestyle .landing-choice-image { clip-path: none; }
+.landing-choice-lifestyle:hover .landing-choice-image { transform: scale(1.025); }
 .landing-choice-shade, .landing-choice-lifestyle .landing-choice-shade { background: linear-gradient(90deg, transparent 40%, rgba(13, 42, 29, .12) 65%, transparent); }
 .landing-choice-content { width: min(48%, 440px); margin-left: clamp(28px, 3.6vw, 60px); padding: 30px 0; }
 .landing-choice-eyebrow { margin-bottom: 22px; padding: 0; border: 0; border-radius: 0; color: #d8e8d5; background: transparent; box-shadow: none; backdrop-filter: none; }
@@ -1277,6 +1277,6 @@
   .landing-script-tagline { font-size: 9px; letter-spacing: 1.1px; }
   .landing-choice { min-height: 315px; border-radius: 24px; }
   .landing-choice-content { width: 54%; margin-left: 20px; }
-  .landing-choice-image { width: 62%; clip-path: ellipse(100% 80% at 100% 50%); }
+  .landing-choice-image { width: 100%; clip-path: none; }
   .landing-choice-title { font-size: clamp(25px, 7vw, 33px); }
 }
