@@ -440,7 +440,7 @@ export default function LandingPage({ initialTab }: LandingPageProps) {
                 <div className="landing-story-world-media">
                   <img
                     src={foodCardScene}
-                    alt="Authentic Nepali food, dal bhat, and organic fresh produce"
+                    alt="Fresh organic produce and heritage farming from Nepal"
                   />
                   <span className="landing-story-world-tag">Fresh From Nepal</span>
                 </div>
@@ -467,7 +467,7 @@ export default function LandingPage({ initialTab }: LandingPageProps) {
                 <div className="landing-story-world-media">
                   <img
                     src={lifestyleCardScene}
-                    alt="Handcrafted home decor, woven lifestyle goods, and pottery"
+                    alt="Authentic Nepali crafts, textiles, and home living goods"
                   />
                   <span className="landing-story-world-tag warm">Made to Be Lived With</span>
                 </div>
