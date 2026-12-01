@@ -109,7 +109,7 @@ function Login() {
   async function onSubmit(data: LoginFormData) {
     setLoading(true);
     setServerError("");
-    const result = await login(data.identifier, data.password, Boolean(data.remember), role);
+    const result = await login(data.identifier, data.password, Boolean(data.remember), "customer");
     setLoading(false);
     if (result) {
       setServerError(result);

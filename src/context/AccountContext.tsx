@@ -362,14 +362,24 @@ export function AccountProvider({ children }: { children: ReactNode }) {
       identifier: string,
       password: string,
       remember = true,
-      expectedRole?: AccountRole,
+      expectedRole: AccountRole = "customer",
     ) => {
       try {
         const payload = await api.login({ identifier, password, expectedRole });
+        if (payload?.user?.role === "admin") {
+          return "Admin accounts cannot log in through the customer portal.";
+        }
+        if (payload?.user?.role !== "customer") {
+          return "Only customer accounts can log in here.";
+        }
         applyPayload(payload, remember);
         return null;
       } catch (error) {
-        return error instanceof Error ? error.message : "Could not log in";
+        const msg = error instanceof Error ? error.message : "Could not log in";
+        if (msg.includes("not authorized") || msg.includes("FORBIDDEN")) {
+          return "Admin accounts cannot log in through the customer portal.";
+        }
+        return msg;
       }
     },
     [applyPayload],

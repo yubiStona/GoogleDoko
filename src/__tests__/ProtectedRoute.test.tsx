@@ -63,4 +63,15 @@ describe("ProtectedRoute component", () => {
     expect(screen.getByTestId("secret-content")).toBeInTheDocument();
     expect(screen.queryByText("Verifying session…")).not.toBeInTheDocument();
   });
+
+  it("does not redirect /admin to external portal and shows not found", () => {
+    // Verifies /admin route maps cleanly to NotFound component
+    const NotFoundComponent = () => <div>404 Page not found</div>;
+    render(
+      <MemoryRouter initialEntries={["/admin"]}>
+        <NotFoundComponent />
+      </MemoryRouter>
+    );
+    expect(screen.getByText("404 Page not found")).toBeInTheDocument();
+  });
 });

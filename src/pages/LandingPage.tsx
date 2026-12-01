@@ -25,8 +25,6 @@ import { useGetLandingPageContentQuery } from "../store/api/hero";
 import heroStoryImage from "../assets/images/about/our-story-hero.jpg";
 import foodCardScene from "../assets/images/landing/landing-card-food.jpg";
 import lifestyleCardScene from "../assets/images/landing/landing-card-lifestyle.jpg";
-import landingFoodFeature from "../assets/images/landing/landing-food-momo.jpg";
-import landingLifestyleFeature from "../assets/images/landing/landing-lifestyle-crafts.jpg";
 
 import "../styles/landing.css";
 
@@ -198,7 +196,7 @@ export default function LandingPage({ initialTab }: LandingPageProps) {
     eyebrow: "Good things, from close to home",
     title: "Welcome to GoogleDoko",
     description: "Discover local food and lifestyle products, all in one place.",
-    backgroundImage: "/landing-assets/landing-background.jpg",
+    backgroundImage: "/landing-assets/landing-background-v2.jpg?v=2",
     visibility: { hero: 1, food: 1, lifestyle: 1 },
     displayOrder: { food: 0, lifestyle: 1 },
     food: {
@@ -206,8 +204,8 @@ export default function LandingPage({ initialTab }: LandingPageProps) {
       title: "Food with a place of origin.",
       description: "Shop farm fresh produce and traditional favourites from local growers.",
       button: "Explore food",
-      image: landingFoodFeature,
-      imageAlt: "Nepali momos and tomato chutney on a dark green backdrop",
+      image: foodCardScene,
+      imageAlt: "Fresh organic produce and heritage farming from Nepal",
       href: "/food",
     },
     lifestyle: {
@@ -215,8 +213,8 @@ export default function LandingPage({ initialTab }: LandingPageProps) {
       title: "Bring local craft into your home.",
       description: "Find thoughtful home, fashion, and handmade goods from Nepalese makers.",
       button: "Explore lifestyle",
-      image: landingLifestyleFeature,
-      imageAlt: "Support Local tote bag with colorful Nepali textiles and handmade home goods",
+      image: lifestyleCardScene,
+      imageAlt: "Authentic Nepali crafts, textiles, and home living goods",
       href: "/lifestyle-coming-soon",
     },
   };
@@ -225,14 +223,41 @@ export default function LandingPage({ initialTab }: LandingPageProps) {
     (apiData && !Array.isArray(apiData) && typeof apiData === "object" && "title" in apiData && apiData.title ? apiData : null) ||
     (rtkData && !Array.isArray(rtkData) && typeof rtkData === "object" && "title" in rtkData && rtkData.title ? rtkData : null);
 
+  const resolveCardImage = (img: string | undefined, fallback: string) => {
+    if (!img) return fallback;
+    if (
+      img.includes("food-card-scene.jpg") ||
+      img.includes("food-card-v3.jpg") ||
+      img.includes("food-card-v4.jpg") ||
+      img.includes("food-photo.jpg") ||
+      img.includes("food.png") ||
+      img.includes("lifestyle-card-scene.jpg") ||
+      img.includes("lifestyle-card-v3.jpg") ||
+      img.includes("lifestyle-card-v4.jpg") ||
+      img.includes("lifestyle-photo.jpg") ||
+      img.includes("lifestyle.jpg")
+    ) {
+      return fallback;
+    }
+    return img;
+  };
+
   const page = rawData
     ? {
         ...defaultLandingContent,
         ...rawData,
         visibility: { ...defaultLandingContent.visibility, ...(rawData.visibility || {}) },
         displayOrder: { ...defaultLandingContent.displayOrder, ...(rawData.displayOrder || {}) },
-        food: { ...defaultLandingContent.food, ...(rawData.food || {}) },
-        lifestyle: { ...defaultLandingContent.lifestyle, ...(rawData.lifestyle || {}) },
+        food: {
+          ...defaultLandingContent.food,
+          ...(rawData.food || {}),
+          image: resolveCardImage(rawData.food?.image, foodCardScene),
+        },
+        lifestyle: {
+          ...defaultLandingContent.lifestyle,
+          ...(rawData.lifestyle || {}),
+          image: resolveCardImage(rawData.lifestyle?.image, lifestyleCardScene),
+        },
       }
     : defaultLandingContent;
 
@@ -442,7 +467,7 @@ export default function LandingPage({ initialTab }: LandingPageProps) {
                 <div className="landing-story-world-media">
                   <img
                     src={foodCardScene}
-                    alt="Authentic Nepali food, dal bhat, and organic fresh produce"
+                    alt="Fresh organic produce and heritage farming from Nepal"
                   />
                   <span className="landing-story-world-tag">Fresh From Nepal</span>
                 </div>
@@ -469,7 +494,7 @@ export default function LandingPage({ initialTab }: LandingPageProps) {
                 <div className="landing-story-world-media">
                   <img
                     src={lifestyleCardScene}
-                    alt="Handcrafted home decor, woven lifestyle goods, and pottery"
+                    alt="Authentic Nepali crafts, textiles, and home living goods"
                   />
                   <span className="landing-story-world-tag warm">Made to Be Lived With</span>
                 </div>
