@@ -1333,16 +1333,18 @@
 }
 .landing-choice {
   position: relative;
-  display: block;
+  display: flex;
+  align-items: flex-end;
   width: 100%;
   aspect-ratio: 504 / 365;
-  min-height: unset;
+  min-height: clamp(320px, 28vw, 430px);
   border-radius: 34px;
   overflow: hidden;
   background: transparent;
   box-shadow: 0 14px 34px rgba(24, 61, 43, 0.09);
   transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.28s ease;
   text-decoration: none;
+  color: #ffffff;
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
   transform: translateZ(0);
@@ -1355,6 +1357,7 @@
 .landing-choice-image {
   position: absolute;
   inset: 0;
+  z-index: 0;
   width: 100%;
   height: 100%;
   border-radius: inherit;
@@ -1375,20 +1378,111 @@
 .landing-choice:hover .landing-choice-image {
   transform: scale(1.02) !important;
 }
-.landing-choice-shade,
-.landing-choice-corner {
-  display: none !important;
+.landing-choice-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 75% 70% at 22% 72%, rgba(8, 38, 24, 0.54) 0%, rgba(10, 46, 29, 0.28) 52%, transparent 82%),
+    linear-gradient(0deg, rgba(6, 27, 17, 0.42) 0%, transparent 45%);
+}
+.landing-choice-lifestyle .landing-choice-shade {
+  background:
+    radial-gradient(ellipse 75% 70% at 22% 72%, rgba(104, 53, 27, 0.48) 0%, rgba(126, 65, 34, 0.24) 52%, transparent 82%),
+    linear-gradient(0deg, rgba(58, 29, 14, 0.34) 0%, transparent 45%);
 }
 .landing-choice-content {
+  position: relative;
+  z-index: 2;
+  width: min(68%, 370px);
+  height: auto;
+  margin: 0;
+  padding: clamp(64px, 5.8vw, 84px) clamp(20px, 2.4vw, 32px) clamp(26px, 2.8vw, 36px) clamp(26px, 3vw, 42px);
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+.landing-choice-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  color: #e2f6db;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1.25px;
+  text-transform: uppercase;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.32);
+}
+.landing-choice-lifestyle .landing-choice-eyebrow {
+  color: #ffebd2;
+}
+.landing-choice-title {
+  max-width: 330px;
+  color: #ffffff;
+  font: 700 clamp(26px, 2.8vw, 39px)/1.1 "Manrope", sans-serif;
+  letter-spacing: -1.3px;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.28);
+}
+.landing-choice-description {
+  max-width: 300px;
+  margin-top: 12px;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: clamp(12px, 1vw, 13.5px);
+  line-height: 1.55;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.36);
+}
+.landing-choice-button {
+  min-height: 44px;
+  margin-top: 22px;
+  padding: 0 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  border-radius: 999px;
+  color: #18462f;
+  background: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+  transition: gap 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+.landing-choice-button svg {
+  color: var(--landing-orange);
+}
+.landing-choice-lifestyle .landing-choice-button {
+  color: #653b19;
+}
+.landing-choice:hover .landing-choice-button {
+  gap: 20px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+}
+.landing-choice-corner {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border-width: 0;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.22s ease, background 0.22s ease;
+}
+.landing-choice:hover .landing-choice-corner {
+  transform: rotate(45deg);
+  background: rgba(255, 255, 255, 0.28);
 }
 .landing-promise { width: min(100%, 1130px); margin-top: 25px; }
 @media (max-width: 768px) {
@@ -1399,5 +1493,19 @@
   }
   .landing-choice {
     border-radius: 26px;
+    min-height: 310px;
+  }
+  .landing-choice-content {
+    width: min(82%, 340px);
+    padding: 64px 20px 24px 24px;
+  }
+  .landing-choice-title {
+    font-size: clamp(24px, 6.5vw, 32px);
+  }
+  .landing-choice-button {
+    min-height: 40px;
+    margin-top: 16px;
+    padding: 0 16px;
+    font-size: 12px;
   }
 }
