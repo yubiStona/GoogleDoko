@@ -47,6 +47,7 @@ import Search from "./pages/Search";
 import CheckoutDelivery from "./pages/CheckoutDelivery";
 import CheckoutPayment from "./pages/CheckoutPayment";
 import CheckoutReview from "./pages/CheckoutReview";
+import CheckoutEsewaPayment from "./pages/CheckoutEsewaPayment";
 import CheckoutConfirmation from "./pages/CheckoutConfirmation";
 import OrderTracking from "./pages/OrderTracking";
 import NotFound from "./pages/NotFound";
@@ -137,6 +138,14 @@ function App() {
             element={
               <ProtectedRoute intent="checkout">
                 <CheckoutConfirmation />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/checkout/esewa"
+            element={
+              <ProtectedRoute intent="checkout">
+                <CheckoutEsewaPayment />
               </ProtectedRoute>
             }
           />

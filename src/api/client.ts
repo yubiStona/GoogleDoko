@@ -376,6 +376,11 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ items, couponCode }),
     }),
+  initiateEsewaPayment: (orderId: string) =>
+    request<{ action: string; fields: Record<string, string> }>("/api/checkout/esewa/initiate", {
+      method: "POST",
+      body: JSON.stringify({ orderId }),
+    }),
 
   // Categories & Products
   categories: () => request<ApiCategory[]>("/api/categories"),
