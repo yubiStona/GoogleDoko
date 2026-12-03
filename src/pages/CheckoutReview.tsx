@@ -106,9 +106,13 @@ function CheckoutReview() {
 
       await createShopOrder(orderPayload);
       setLastOrderId(orderId.current);
-      if (fromCart) {
-        clearCart();
+      if (paymentMethod === "esewa") {
+        navigate(`/checkout/esewa?orderId=${encodeURIComponent(orderId.current)}`, {
+          state: { orderId: orderId.current, order: orderPayload },
+        });
+        return;
       }
+      if (fromCart) clearCart();
       navigate("/checkout/confirmation", {
         state: { orderId: orderId.current, order: orderPayload },
       });
@@ -244,7 +248,7 @@ function CheckoutReview() {
             </p>
           )}
           <button type="button" className="co-continue" onClick={placeOrder} disabled={busy}>
-            {busy ? "Placing order…" : "Place Order"}
+            {busy ? "Preparing checkout…" : paymentMethod === "esewa" ? "Continue to eSewa" : "Place Order"}
             <span>→</span>
           </button>
         </aside>

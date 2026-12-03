@@ -29,6 +29,8 @@ export interface NormalizedOrder {
   deliveryAddress: string;
   paymentMethod: string;
   paymentStatus: string;
+  fromCart: boolean;
+  clearCartAfterPayment: boolean;
 }
 
 export function normalizeOrder(raw: any): NormalizedOrder | null {
@@ -98,5 +100,7 @@ export function normalizeOrder(raw: any): NormalizedOrder | null {
     deliveryAddress: raw.deliveryAddress || raw.delivery_address || "Kathmandu, Nepal",
     paymentMethod: raw.paymentMethod || raw.payment_method || "Cash on Delivery",
     paymentStatus: raw.paymentStatus || raw.payment_status || "Pending",
+    fromCart: raw.fromCart !== false,
+    clearCartAfterPayment: raw.clearCartAfterPayment !== false,
   };
 }

@@ -6,17 +6,21 @@ import CheckoutShell from "../components/CheckoutShell";
 import { useCheckout } from "../context/CheckoutContext";
 import { useOrders } from "../context/OrdersContext";
 import { useAccount } from "../context/AccountContext";
+import { useCart } from "../context/CartContext";
 import { normalizeOrder, type NormalizedOrder } from "../utils/normalizeOrder";
 import { api, getToken } from "../api/client";
 
 function CheckoutConfirmation() {
   const location = useLocation();
+  const callbackParams = new URLSearchParams(location.search);
+  const callbackPayment = callbackParams.get("payment");
   const { lastOrderId, clearCheckout } = useCheckout();
   const { orders } = useOrders();
   const { orders: accountOrders } = useAccount();
+  const { clearCart } = useCart();
 
   // Find order from state, lastOrderId, or recent orders
-  const targetId = location.state?.orderId || lastOrderId;
+  const targetId = location.state?.orderId || callbackParams.get("orderId") || lastOrderId;
   const initialOrder =
     location.state?.order ||
     orders.find((item) => item.id === targetId) ||
@@ -30,6 +34,8 @@ function CheckoutConfirmation() {
   );
 
   const clearedRef = useRef(false);
+  const cartClearedRef = useRef(false);
+  const fetchedOrderIdRef = useRef<string | null>(null);
   useEffect(() => {
     if (!clearedRef.current) {
       clearedRef.current = true;
@@ -38,7 +44,10 @@ function CheckoutConfirmation() {
   }, [clearCheckout]);
 
   useEffect(() => {
-    if (!order && targetId && getToken()) {
+    if (callbackPayment && fetchedOrderIdRef.current === targetId) return;
+    if (!callbackPayment && order) return;
+    if (callbackPayment) fetchedOrderIdRef.current = targetId || null;
+    if (targetId && getToken() && (callbackPayment || !order)) {
       api.getOrderById(targetId)
         .then((res) => {
           if (res) {
@@ -47,7 +56,20 @@ function CheckoutConfirmation() {
         })
         .catch(() => {});
     }
-  }, [order, targetId]);
+  }, [callbackPayment, order, targetId]);
+
+  useEffect(() => {
+    if (
+      callbackPayment === "success" &&
+      order?.paymentStatus === "Paid" &&
+      order?.clearCartAfterPayment !== false &&
+      order?.fromCart !== false &&
+      !cartClearedRef.current
+    ) {
+      cartClearedRef.current = true;
+      clearCart();
+    }
+  }, [callbackPayment, clearCart, order?.paymentStatus]);
 
   const activeId = order?.id || targetId || "GD-ORD";
 
@@ -66,8 +88,28 @@ function CheckoutConfirmation() {
         <div className="co-success-icon">
           <Check size={32} />
         </div>
-        <h1>Order Placed Successfully!</h1>
-        <p>Thank you for supporting Nepalese organic farmers and local producers.</p>
+        <h1>
+          {callbackPayment === "failed" || (callbackPayment === "success" && order?.paymentStatus === "Failed")
+            ? "Payment Not Completed"
+            : callbackPayment === "pending"
+              ? "Payment Is Still Processing"
+              : callbackPayment === "success" && order?.paymentStatus === "Paid"
+                ? "Payment Successful!"
+                : callbackPayment === "success"
+                  ? "Confirming Your Payment…"
+                  : "Order Placed Successfully!"}
+        </h1>
+        <p>
+          {callbackPayment === "failed" || (callbackPayment === "success" && order?.paymentStatus === "Failed")
+            ? "eSewa did not confirm this payment, so the order remains unpaid. If your wallet was charged, contact support with this order number."
+            : callbackPayment === "pending"
+              ? "eSewa has not confirmed the payment yet. Check your order status again shortly."
+              : callbackPayment === "success" && order?.paymentStatus !== "Paid"
+                ? "We are checking the payment with eSewa. This page will show the confirmed status as soon as it is available."
+                : callbackPayment === "success"
+                  ? "Your payment is confirmed and the order is now being prepared. Thank you for supporting local producers."
+                  : "Thank you for supporting Nepalese organic farmers and local producers."}
+        </p>
 
         <div className="co-order-number">
           Order Number: <strong>{activeId}</strong>
@@ -76,7 +118,7 @@ function CheckoutConfirmation() {
         <dl className="co-success-meta">
           <div>
             <dt>Payment Status</dt>
-            <dd className="pending">
+            <dd className={order?.paymentStatus === "Paid" ? "paid" : "pending"}>
               {order?.paymentStatus ?? "Pending (Cash on Delivery)"}
             </dd>
           </div>
